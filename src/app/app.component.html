@@ -48,6 +48,16 @@
           <Label col="1" text="Featured" class="p-r-10"></Label>
         </GridLayout>
 
+        <GridLayout
+          columns="auto, *"
+          class="nt-drawer__list-item"
+          [class.-selected]="isComponentSelected('/lecturas')"
+          (tap)="onNavItemTap('/lecturas')"
+        >
+          <Label col="0" text="&#xf02d;" class="nt-icon fas"></Label>
+          <Label col="1" text="Lecturas" class="p-r-10"></Label>
+        </GridLayout>
+
         <StackLayout class="hr"></StackLayout>
 
         <GridLayout

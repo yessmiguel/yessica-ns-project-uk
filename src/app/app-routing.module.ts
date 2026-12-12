@@ -21,6 +21,10 @@ const routes: Routes = [
     loadChildren: () => import('~/app/featured/featured.module').then((m) => m.FeaturedModule),
   },
   {
+    path: 'lecturas',
+    loadChildren: () => import('~/app/lecturas/lecturas.module').then((m) => m.LecturasModule),
+  },
+  {
     path: 'settings',
     loadChildren: () => import('~/app/settings/settings.module').then((m) => m.SettingsModule),
   },
