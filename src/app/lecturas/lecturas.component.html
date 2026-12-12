@@ -9,7 +9,7 @@
 
 <ScrollView class="page__content">
   <StackLayout class="p-16">
-    <StackLayout *ngFor="let lectura of lecturas" class="m-b-12">
+    <StackLayout *ngFor="let lectura of lecturas" class="lectura m-b-12">
       <Label class="h3" [text]="lectura.titulo" textWrap="true"></Label>
       <Label class="body" [text]="lectura.codigo"></Label>
     </StackLayout>

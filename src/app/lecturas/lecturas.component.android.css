@@ -1,0 +1,10 @@
+/* Estilos solo para Android: verde */
+.lectura {
+  background-color: #2e7d32;
+  border-radius: 8;
+  padding: 12;
+}
+
+.lectura Label {
+  color: #ffffff;
+}

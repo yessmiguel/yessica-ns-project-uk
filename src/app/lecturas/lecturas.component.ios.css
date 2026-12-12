@@ -1,0 +1,10 @@
+/* Estilos solo para iOS: rojo */
+.lectura {
+  background-color: #c62828;
+  border-radius: 8;
+  padding: 12;
+}
+
+.lectura Label {
+  color: #ffeb3b;
+}
