@@ -7,6 +7,13 @@
   </GridLayout>
 </ActionBar>
 
-<StackLayout class="page__content">
-  <Button class="-primary" text="Acerca de" (tap)="onAcercaTap()"></Button>
-</StackLayout>
+<ScrollView class="page__content">
+  <StackLayout class="p-16">
+    <StackLayout *ngFor="let lectura of lecturas" class="m-b-12">
+      <Label class="h3" [text]="lectura.titulo" textWrap="true"></Label>
+      <Label class="body" [text]="lectura.codigo"></Label>
+    </StackLayout>
+
+    <Button class="-primary" text="Acerca de" (tap)="onAcercaTap()"></Button>
+  </StackLayout>
+</ScrollView>
