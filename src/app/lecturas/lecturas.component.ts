@@ -9,7 +9,6 @@ import { Lectura, LecturasService } from './lecturas.service'
   standalone: false,
   selector: 'Lecturas',
   templateUrl: './lecturas.component.html',
-  providers: [LecturasService],
 })
 export class LecturasComponent {
   readonly lecturas: Lectura[]
