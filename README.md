@@ -1,12 +1,8 @@
-# practica-nativescript-ng
+# Trueque de libros
 
-Proyecto del módulo 1 del curso de NativeScript con Angular.
+App para intercambiar libros entre lectores, hecha con NativeScript y Angular. Proyecto del módulo 2 del curso; la entrega del módulo 1 sigue en la rama `main`.
 
-## Plantilla
-
-[`@nativescript/template-drawer-navigation-ng`](https://www.npmjs.com/package/@nativescript/template-drawer-navigation-ng), publicada en npm. La URL que indica el curso (`github.com/NativeScript/template-drawer-navigation-ng`) no existe; el código de la plantilla está en [nativescript-app-templates](https://github.com/NativeScript/nativescript-app-templates).
-
-Usa Angular 22 y NativeScript 9, con `NgModule` y módulos de *features* cargados con *lazy loading*.
+Se puede buscar un libro, ver su detalle, editar el título y la reseña, cambiar su estado (disponible, reservado o prestado), archivarlo o borrarlo, y refrescar la lista para ver libros nuevos. Los datos viven en memoria: al cerrar la app vuelven a ser los iniciales.
 
 ## Cómo ejecutar
 
@@ -18,29 +14,53 @@ npm install
 ns run android
 ```
 
-## Dónde está cada requisito
+Probada en un teléfono con Android 13. No se ha probado en iOS.
 
-El módulo nuevo es `lecturas`, accesible desde la opción **Lecturas** del *side drawer*.
+## Cómo recorrerla
+
+Todo está en **menú lateral → Libros**.
+
+| Para | Hacer |
+|---|---|
+| Buscar | Escribir un título o autor y pulsar **Buscar** (no distingue mayúsculas ni tildes) |
+| Refrescar | Deslizar la lista hacia abajo: aparece un libro nuevo |
+| Ver el detalle | Tocar un libro. Al tocar la portada, gira |
+| Editar | En el detalle, **Editar**. El título pide al menos 3 caracteres y la reseña, 10 |
+| Cambiar el estado | Tocar el icono de **etiqueta** |
+| Borrar o archivar | **Mantener pulsado** el icono de la caja |
+
+## Dónde está cada requisito
 
 | # | Requisito | Dónde |
 |---|---|---|
-| R1 | Proyecto basado en la plantilla, con ruteo por *features* | [`app-routing.module.ts`](src/app/app-routing.module.ts) |
-| R2 | Dos componentes nuevos | [`lecturas.component.ts`](src/app/lecturas/lecturas.component.ts), [`acerca.component.ts`](src/app/lecturas/acerca.component.ts) |
-| R3 | Módulo de *feature* nuevo | [`lecturas.module.ts`](src/app/lecturas/lecturas.module.ts) |
-| R4 | Submódulo de ruteo | [`lecturas-routing.module.ts`](src/app/lecturas/lecturas-routing.module.ts) |
-| R5 | Integración en el *side drawer* | [`app.component.html`](src/app/app.component.html) |
-| R6 | *Service* nuevo inyectado a nivel global | [`lecturas.service.ts`](src/app/lecturas/lecturas.service.ts), registrado en [`app.module.ts`](src/app/app.module.ts) |
-| R7 | Vista con `ngFor` | [`lecturas.component.html`](src/app/lecturas/lecturas.component.html) |
-| R8 | Estilos distintos para Android e iOS | [`lecturas.component.android.css`](src/app/lecturas/lecturas.component.android.css) (verde), [`lecturas.component.ios.css`](src/app/lecturas/lecturas.component.ios.css) (rojo) |
-| R9 | Icono personalizado en `App_Resources` | Libro abierto sobre verde: [`ic_launcher_foreground.xml`](App_Resources/Android/src/main/res/drawable/ic_launcher_foreground.xml) y los `ic_launcher.png` de cada carpeta `mipmap-*` |
-| R10 | Valor asignado solo en Android | [`acerca.component.ts`](src/app/lecturas/acerca.component.ts), visible en la pantalla **Acerca de** |
+| #1 | Página de búsqueda con `ListView` y plantilla con `FlexboxLayout` | [`libros.component.html`](src/app/libros/libros.component.html) |
+| #2 | Navegación a detalle con `RouterExtensions.navigate` | [`libros.component.ts`](src/app/libros/libros.component.ts) (`onLibroTap`), [`libro-detalle.component.ts`](src/app/libros/libro-detalle.component.ts) |
+| #3 | *Pull to refresh* que agrega elementos desde un servicio | [`libros.component.ts`](src/app/libros/libros.component.ts) (`onRefrescar`), [`libros.service.ts`](src/app/libros/libros.service.ts) (`agregarAleatorio`) |
+| #4 | Diálogo `action` que modifica un atributo del objeto | [`libros.component.ts`](src/app/libros/libros.component.ts) (`onEstadoTap`): cambia el estado |
+| #5 | *Toast* | Al cambiar el estado, en `onEstadoTap` |
+| #6 | *Two way binding* `[()]` | [`buscador.component.html`](src/app/libros/buscador.component.html), [`libro-editar.component.html`](src/app/libros/libro-editar.component.html) |
+| #7 | Validador personalizado con una directiva | [`minlen.directive.ts`](src/app/libros/minlen.directive.ts) |
+| #8 | Detección de gestos | *Long press* en el icono de la caja (`onOpcionesLongPress`) |
+| #9 | Animación | Color con retardo en ese icono (`destellar`) y giro de la portada en el [detalle](src/app/libros/libro-detalle.component.ts) |
+| #10 | *Splash screen* personalizado para Android | [`splash_screen.xml`](App_Resources/Android/src/main/res/drawable-nodpi/splash_screen.xml) y, para Android 12 o superior, [`values-v31/styles.xml`](App_Resources/Android/src/main/res/values-v31/styles.xml) |
 
-El historial de commits muestra el servicio registrado primero en el componente, después en el módulo del *feature* y por último en `AppModule`.
+## Otras prácticas del módulo
+
+- **Imágenes de tres orígenes:** `res://` (App_Resources), `~/` (carpeta de la app) y URL pública (María y Drácula usan fotos al azar de picsum.photos, así que necesitan internet).
+- **Componente hijo que avisa al padre:** el [buscador](src/app/libros/buscador.component.ts) emite `buscar` con `@Output`.
+- **`ViewChild`:** la portada del detalle.
+- **`GridLayout`:** la pantalla de detalle.
+- **`alert`:** tras borrar o archivar.
+- **Icono propio:** un libro con flechas de intercambio.
+
+*Plugins:* [`@nativescript-community/ui-pulltorefresh`](https://www.npmjs.com/package/@nativescript-community/ui-pulltorefresh) y [`@triniwiz/nativescript-toasty`](https://www.npmjs.com/package/@triniwiz/nativescript-toasty).
 
 ## Capturas
 
-Tomadas en un teléfono Android.
-
-| Menú | Lecturas | Acerca de |
+| Pantalla de inicio | Listado | Cambio de estado |
 |---|---|---|
-| <img src="capturas/menu.png" width="240" alt="Side drawer con la opción Lecturas"> | <img src="capturas/lecturas.png" width="240" alt="Lista de lecturas con los estilos de Android"> | <img src="capturas/acerca-de.png" width="240" alt="Pantalla Acerca de con el texto asignado solo en Android"> |
+| <img src="capturas/splash.png" width="240" alt="Pantalla de inicio verde con un libro y flechas de intercambio"> | <img src="capturas/lista.png" width="240" alt="Listado de libros con buscador"> | <img src="capturas/estado.png" width="240" alt="Diálogo para elegir el estado del libro"> |
+
+| Detalle | Validación |
+|---|---|
+| <img src="capturas/detalle.png" width="240" alt="Detalle de un libro"> | <img src="capturas/validador.png" width="240" alt="Formulario con el aviso de longitud mínima"> |
