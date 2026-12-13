@@ -1,5 +1,6 @@
 import { Directive, Input } from '@angular/core'
-import { AbstractControl, NG_VALIDATORS, ValidationErrors, Validator } from '@angular/forms'
+import { NG_VALIDATORS } from '@angular/forms'
+import type { AbstractControl, ValidationErrors, Validator } from '@angular/forms'
 
 // Uso en la plantilla: <TextField minlen="3" ...>
 @Directive({

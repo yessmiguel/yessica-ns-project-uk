@@ -10,8 +10,8 @@
 <GridLayout class="page__content" rows="auto, *" (loaded)="actualizar()">
   <buscador-libros row="0" (buscar)="onBuscar($event)"></buscador-libros>
 
-  <PullToRefresh row="1" (refresh)="onRefrescar($event)">
-    <ListView [items]="resultados" (itemTap)="onLibroTap($event)">
+  <PullToRefresh row="1" (refresh)="onRefrescar($any($event))">
+    <ListView [items]="resultados" (itemTap)="onLibroTap($any($event))">
       <ng-template let-libro="item">
         <FlexboxLayout flexDirection="row" alignItems="center" class="libro">
           <Image class="libro__portada" [src]="libro.portada" stretch="aspectFill"></Image>
@@ -23,7 +23,7 @@
           <!-- Etiqueta: cambiar el estado. Caja: mantener pulsado para borrar o archivar -->
           <Label class="fas libro__icono" text="&#xf02b;" (tap)="onEstadoTap(libro)"></Label>
           <Label class="fas libro__icono" text="&#xf187;" (tap)="onOpcionesTap()"
-            (longPress)="onOpcionesLongPress($event, libro)"></Label>
+            (longPress)="onOpcionesLongPress($any($event), libro)"></Label>
         </FlexboxLayout>
       </ng-template>
     </ListView>
