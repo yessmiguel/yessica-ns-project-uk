@@ -7,15 +7,25 @@
   </GridLayout>
 </ActionBar>
 
-<ListView class="page__content" [items]="libros" (itemTap)="onLibroTap($event)">
-  <ng-template let-libro="item">
-    <FlexboxLayout flexDirection="row" alignItems="center" class="libro">
-      <Image class="libro__portada" [src]="libro.portada" stretch="aspectFill"></Image>
-      <StackLayout flexGrow="1" class="m-l-16">
-        <Label class="h3" [text]="libro.titulo" textWrap="true"></Label>
-        <Label class="body" [text]="libro.autor" textWrap="true"></Label>
-        <Label class="body libro__estado" [text]="libro.estado"></Label>
-      </StackLayout>
-    </FlexboxLayout>
-  </ng-template>
-</ListView>
+<GridLayout class="page__content" rows="auto, *">
+  <buscador-libros row="0" (buscar)="onBuscar($event)"></buscador-libros>
+
+  <PullToRefresh row="1" (refresh)="onRefrescar($event)">
+    <ListView [items]="resultados" (itemTap)="onLibroTap($event)">
+      <ng-template let-libro="item">
+        <FlexboxLayout flexDirection="row" alignItems="center" class="libro">
+          <Image class="libro__portada" [src]="libro.portada" stretch="aspectFill"></Image>
+          <StackLayout flexGrow="1" class="m-l-16">
+            <Label class="h3" [text]="libro.titulo" textWrap="true"></Label>
+            <Label class="body" [text]="libro.autor" textWrap="true"></Label>
+            <Label class="body libro__estado" [text]="libro.estado"></Label>
+          </StackLayout>
+        </FlexboxLayout>
+      </ng-template>
+    </ListView>
+  </PullToRefresh>
+
+  <ActivityIndicator row="1" [busy]="cargando" verticalAlignment="top"></ActivityIndicator>
+  <Label row="1" *ngIf="!resultados.length" class="body t-12 text-center m-t-16"
+    text="No hay libros que coincidan."></Label>
+</GridLayout>

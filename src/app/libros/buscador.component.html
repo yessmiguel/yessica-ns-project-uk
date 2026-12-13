@@ -1,0 +1,5 @@
+<GridLayout columns="*, auto" class="p-x-16">
+  <TextField col="0" [(ngModel)]="texto" hint="Título o autor" returnKeyType="search"
+    autocorrect="false" (returnPress)="onBuscarTap()"></TextField>
+  <Button col="1" class="-primary buscador__boton" text="Buscar" (tap)="onBuscarTap()"></Button>
+</GridLayout>

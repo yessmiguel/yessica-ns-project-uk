@@ -2,6 +2,22 @@ import { Injectable } from '@angular/core'
 
 import { Libro } from './libro.model'
 
+function alAzar<T>(lista: T[]): T {
+  return lista[Math.floor(Math.random() * lista.length)]
+}
+
+// Ignora mayúsculas y tildes. No se usa normalize(), que en Android no quitaba las tildes.
+function normalizar(texto: string): string {
+  return texto
+    .trim()
+    .toLowerCase()
+    .replace(/[áàäâ]/g, 'a')
+    .replace(/[éèëê]/g, 'e')
+    .replace(/[íìïî]/g, 'i')
+    .replace(/[óòöô]/g, 'o')
+    .replace(/[úùüû]/g, 'u')
+}
+
 // Datos en memoria; en el módulo 3 vendrán de un API
 @Injectable()
 export class LibrosService {
@@ -56,8 +72,38 @@ export class LibrosService {
     },
   ]
 
-  obtenerLibros(): Libro[] {
-    return this.libros
+  // Libros que van apareciendo al refrescar
+  private readonly novedades = [
+    { titulo: 'Moby Dick', autor: 'Herman Melville' },
+    { titulo: 'Emma', autor: 'Jane Austen' },
+    { titulo: 'Jane Eyre', autor: 'Charlotte Brontë' },
+    { titulo: 'La vorágine', autor: 'José Eustasio Rivera' },
+    { titulo: 'Los miserables', autor: 'Victor Hugo' },
+    { titulo: 'Crimen y castigo', autor: 'Fiódor Dostoyevski' },
+  ]
+
+  /** Siempre devuelve un array nuevo, para que la lista se repinte. */
+  buscar(texto: string): Libro[] {
+    const buscado = normalizar(texto)
+    return this.libros.filter((libro) =>
+      normalizar(`${libro.titulo} ${libro.autor}`).includes(buscado),
+    )
+  }
+
+  agregarAleatorio(): void {
+    const portadas = [
+      'res://portada_quijote',
+      'res://portada_orgullo',
+      '~/images/frankenstein.png',
+      '~/images/isla.png',
+    ]
+    this.libros.unshift({
+      ...alAzar(this.novedades),
+      id: this.libros.length + 1,
+      descripcion: 'Recién publicado para intercambio.',
+      portada: alAzar(portadas),
+      estado: 'Disponible',
+    })
   }
 
   obtenerPorId(id: number): Libro {
