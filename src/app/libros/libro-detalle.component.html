@@ -1,0 +1,23 @@
+<ActionBar class="action-bar" title="Detalle">
+  <NavigationButton
+    text="Volver"
+    android.systemIcon="ic_menu_back"
+    (tap)="onBackTap()"
+  ></NavigationButton>
+</ActionBar>
+
+<ScrollView class="page__content">
+  <!-- Portada a la izquierda ocupando dos filas; la descripción, debajo a lo ancho -->
+  <GridLayout columns="auto, *" rows="auto, auto, auto" class="p-16">
+    <Image row="0" rowSpan="2" col="0" [src]="libro.portada" stretch="aspectFill"
+      width="120" height="180" verticalAlignment="top"></Image>
+    <StackLayout row="0" col="1" class="m-l-16">
+      <Label class="h2" [text]="libro.titulo" textWrap="true"></Label>
+      <Label class="body" [text]="libro.autor" textWrap="true"></Label>
+    </StackLayout>
+    <Label row="1" col="1" class="h4 m-l-16" [text]="libro.estado"
+      verticalAlignment="bottom"></Label>
+    <Label row="2" colSpan="2" class="body m-t-16" [text]="libro.descripcion"
+      textWrap="true"></Label>
+  </GridLayout>
+</ScrollView>

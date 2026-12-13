@@ -1,0 +1,21 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Libros" colSpan="2"></Label>
+
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ListView class="page__content" [items]="libros" (itemTap)="onLibroTap($event)">
+  <ng-template let-libro="item">
+    <FlexboxLayout flexDirection="row" alignItems="center" class="libro">
+      <Image class="libro__portada" [src]="libro.portada" stretch="aspectFill"></Image>
+      <StackLayout flexGrow="1" class="m-l-16">
+        <Label class="h3" [text]="libro.titulo" textWrap="true"></Label>
+        <Label class="body" [text]="libro.autor" textWrap="true"></Label>
+        <Label class="body libro__estado" [text]="libro.estado"></Label>
+      </StackLayout>
+    </FlexboxLayout>
+  </ng-template>
+</ListView>

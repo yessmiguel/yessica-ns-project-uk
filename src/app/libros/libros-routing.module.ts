@@ -2,16 +2,16 @@ import { NgModule } from '@angular/core'
 import { Routes } from '@angular/router'
 import { NativeScriptRouterModule } from '@nativescript/angular'
 
-import { AcercaComponent } from './acerca.component'
-import { LecturasComponent } from './lecturas.component'
+import { LibroDetalleComponent } from './libro-detalle.component'
+import { LibrosComponent } from './libros.component'
 
 const routes: Routes = [
-  { path: '', component: LecturasComponent },
-  { path: 'acerca', component: AcercaComponent },
+  { path: '', component: LibrosComponent },
+  { path: 'detalle/:id', component: LibroDetalleComponent },
 ]
 
 @NgModule({
   imports: [NativeScriptRouterModule.forChild(routes)],
   exports: [NativeScriptRouterModule],
 })
-export class LecturasRoutingModule {}
+export class LibrosRoutingModule {}

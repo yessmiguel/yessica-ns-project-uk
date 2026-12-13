@@ -1,0 +1,13 @@
+.libro {
+  padding: 8 16;
+}
+
+.libro__portada {
+  width: 64;
+  height: 96;
+  border-radius: 4;
+}
+
+.libro__estado {
+  opacity: 0.6;
+}
