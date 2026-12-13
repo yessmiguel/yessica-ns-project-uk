@@ -72,6 +72,9 @@ export class LibrosService {
     },
   ]
 
+  private readonly archivados: Libro[] = []
+  private siguienteId = this.libros.length + 1
+
   // Libros que van apareciendo al refrescar
   private readonly novedades = [
     { titulo: 'Moby Dick', autor: 'Herman Melville' },
@@ -96,6 +99,16 @@ export class LibrosService {
     this.libros[i] = { ...this.libros[i], ...cambios }
   }
 
+  borrar(id: number): void {
+    const i = this.libros.findIndex((libro) => libro.id === id)
+    this.libros.splice(i, 1)
+  }
+
+  archivar(id: number): void {
+    const i = this.libros.findIndex((libro) => libro.id === id)
+    this.archivados.push(...this.libros.splice(i, 1))
+  }
+
   agregarAleatorio(): void {
     const portadas = [
       'res://portada_quijote',
@@ -105,7 +118,7 @@ export class LibrosService {
     ]
     this.libros.unshift({
       ...alAzar(this.novedades),
-      id: this.libros.length + 1,
+      id: this.siguienteId++,
       descripcion: 'Recién publicado para intercambio.',
       portada: alAzar(portadas),
       estado: 'Disponible',

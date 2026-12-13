@@ -1,9 +1,19 @@
 import { ChangeDetectorRef, Component } from '@angular/core'
 import { RouterExtensions } from '@nativescript/angular'
-import { Application, EventData, ItemEventData } from '@nativescript/core'
+import {
+  Application,
+  Color,
+  CoreTypes,
+  Dialogs,
+  EventData,
+  GestureEventData,
+  ItemEventData,
+  View,
+} from '@nativescript/core'
+import { Toasty } from '@triniwiz/nativescript-toasty'
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
 
-import { Libro } from './libro.model'
+import { EstadoLibro, Libro } from './libro.model'
 import { LibrosService } from './libros.service'
 
 @Component({
@@ -43,6 +53,66 @@ export class LibrosComponent {
       pullToRefresh.refreshing = false
       this.changeDetector.markForCheck() // con OnPush, un setTimeout no repinta solo
     }, 1500)
+  }
+
+  async onEstadoTap(libro: Libro): Promise<void> {
+    const estados: EstadoLibro[] = ['Disponible', 'Reservado', 'Prestado']
+    const opcion = (await Dialogs.action({
+      title: libro.titulo,
+      cancelButtonText: 'Cancelar',
+      actions: estados,
+    })) as EstadoLibro
+    if (!estados.includes(opcion) || opcion === libro.estado) {
+      return
+    }
+
+    this.librosService.actualizar(libro.id, { estado: opcion })
+    this.repintar()
+    new Toasty({ text: `Estado actualizado: ${opcion}` }).show()
+  }
+
+  onOpcionesTap(): void {
+    new Toasty({ text: 'Mantén pulsado para borrar o archivar' }).show()
+  }
+
+  async onOpcionesLongPress(args: GestureEventData, libro: Libro): Promise<void> {
+    await this.destellar(args.object as View)
+
+    const opcion = await Dialogs.action({
+      title: libro.titulo,
+      cancelButtonText: 'Cancelar',
+      actions: ['borrar', 'archivar'],
+    })
+    let mensaje: string
+    if (opcion === 'borrar') {
+      this.librosService.borrar(libro.id)
+      mensaje = 'Se eliminó el libro'
+    } else if (opcion === 'archivar') {
+      this.librosService.archivar(libro.id)
+      mensaje = 'Se archivó el libro'
+    } else {
+      return
+    }
+
+    this.repintar()
+    await Dialogs.alert({ title: libro.titulo, message: mensaje, okButtonText: 'Aceptar' })
+  }
+
+  /** Cambia el color del icono, con retardo, y lo devuelve al original. */
+  private async destellar(icono: View): Promise<void> {
+    await icono.animate({
+      backgroundColor: new Color('#ffb300'),
+      delay: 200,
+      duration: 300,
+      curve: CoreTypes.AnimationCurve.easeInOut,
+    })
+    await icono.animate({ backgroundColor: new Color('transparent'), duration: 300 })
+  }
+
+  // Tras un diálogo no hay evento de la vista: con OnPush hay que avisar
+  private repintar(): void {
+    this.actualizar()
+    this.changeDetector.markForCheck()
   }
 
   onDrawerButtonTap(): void {

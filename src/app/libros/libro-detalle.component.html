@@ -9,8 +9,8 @@
 <ScrollView class="page__content" (loaded)="cargar()">
   <!-- Portada a la izquierda ocupando dos filas; la descripción, debajo a lo ancho -->
   <GridLayout columns="auto, *" rows="auto, auto, auto, auto" class="p-16">
-    <Image row="0" rowSpan="2" col="0" [src]="libro.portada" stretch="aspectFill"
-      width="120" height="180" verticalAlignment="top"></Image>
+    <Image #portada row="0" rowSpan="2" col="0" [src]="libro.portada" stretch="aspectFill"
+      width="120" height="180" verticalAlignment="top" (tap)="onPortadaTap()"></Image>
     <StackLayout row="0" col="1" class="m-l-16">
       <Label class="h2" [text]="libro.titulo" textWrap="true"></Label>
       <Label class="body" [text]="libro.autor" textWrap="true"></Label>

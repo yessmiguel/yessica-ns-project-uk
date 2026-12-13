@@ -20,6 +20,10 @@
             <Label class="body" [text]="libro.autor" textWrap="true"></Label>
             <Label class="body libro__estado" [text]="libro.estado"></Label>
           </StackLayout>
+          <!-- Etiqueta: cambiar el estado. Caja: mantener pulsado para borrar o archivar -->
+          <Label class="fas libro__icono" text="&#xf02b;" (tap)="onEstadoTap(libro)"></Label>
+          <Label class="fas libro__icono" text="&#xf187;" (tap)="onOpcionesTap()"
+            (longPress)="onOpcionesLongPress($event, libro)"></Label>
         </FlexboxLayout>
       </ng-template>
     </ListView>
