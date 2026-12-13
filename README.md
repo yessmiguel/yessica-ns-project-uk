@@ -10,7 +10,7 @@ Usa Angular 22 y NativeScript 9, con `NgModule` y módulos de *features* cargado
 
 ## Cómo ejecutar
 
-Requisitos: Node, JDK 17, Android SDK (con `ANDROID_HOME` definido), un emulador de Android y la CLI de NativeScript.
+Requisitos: Node, JDK 17, Android SDK (con `ANDROID_HOME` definido), un emulador o teléfono Android (7 o superior) y la CLI de NativeScript.
 
 ```sh
 npm install -g nativescript
@@ -32,7 +32,7 @@ El módulo nuevo es `lecturas`, accesible desde la opción **Lecturas** del *sid
 | R6 | *Service* nuevo inyectado a nivel global | [`lecturas.service.ts`](src/app/lecturas/lecturas.service.ts), registrado en [`app.module.ts`](src/app/app.module.ts) |
 | R7 | Vista con `ngFor` | [`lecturas.component.html`](src/app/lecturas/lecturas.component.html) |
 | R8 | Estilos distintos para Android e iOS | [`lecturas.component.android.css`](src/app/lecturas/lecturas.component.android.css) (verde), [`lecturas.component.ios.css`](src/app/lecturas/lecturas.component.ios.css) (rojo) |
-| R9 | Icono personalizado en `App_Resources` | Pendiente |
+| R9 | Icono personalizado en `App_Resources` | Libro abierto sobre verde: [`ic_launcher_foreground.xml`](App_Resources/Android/src/main/res/drawable/ic_launcher_foreground.xml) y los `ic_launcher.png` de cada carpeta `mipmap-*` |
 | R10 | Valor asignado solo en Android | [`acerca.component.ts`](src/app/lecturas/acerca.component.ts), visible en la pantalla **Acerca de** |
 
 El historial de commits muestra el servicio registrado primero en el componente, después en el módulo del *feature* y por último en `AppModule`.
