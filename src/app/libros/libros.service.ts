@@ -90,6 +90,12 @@ export class LibrosService {
     )
   }
 
+  /** Sustituye el objeto en lugar de modificarlo, para que las vistas lo noten. */
+  actualizar(id: number, cambios: Partial<Libro>): void {
+    const i = this.libros.findIndex((libro) => libro.id === id)
+    this.libros[i] = { ...this.libros[i], ...cambios }
+  }
+
   agregarAleatorio(): void {
     const portadas = [
       'res://portada_quijote',

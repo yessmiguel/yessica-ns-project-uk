@@ -7,7 +7,7 @@
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content" rows="auto, *">
+<GridLayout class="page__content" rows="auto, *" (loaded)="actualizar()">
   <buscador-libros row="0" (buscar)="onBuscar($event)"></buscador-libros>
 
   <PullToRefresh row="1" (refresh)="onRefrescar($event)">
@@ -25,7 +25,6 @@
     </ListView>
   </PullToRefresh>
 
-  <ActivityIndicator row="1" [busy]="cargando" verticalAlignment="top"></ActivityIndicator>
   <Label row="1" *ngIf="!resultados.length" class="body t-12 text-center m-t-16"
     text="No hay libros que coincidan."></Label>
 </GridLayout>

@@ -41,3 +41,8 @@
 .nt-drawer__header-image {
   color: const(grey);
 }
+
+// El tema deja el texto morado sobre el azul del botón
+Button.-primary.boton-principal {
+  color: white;
+}

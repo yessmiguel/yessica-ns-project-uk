@@ -11,14 +11,25 @@ import { LibrosService } from './libros.service'
   templateUrl: './libro-detalle.component.html',
 })
 export class LibroDetalleComponent {
-  readonly libro: Libro
+  libro: Libro
+  private readonly id: number
 
   constructor(
     route: ActivatedRoute,
-    librosService: LibrosService,
+    private librosService: LibrosService,
     private routerExtensions: RouterExtensions,
   ) {
-    this.libro = librosService.obtenerPorId(Number(route.snapshot.params.id))
+    this.id = Number(route.snapshot.params.id)
+    this.cargar()
+  }
+
+  // También al volver de editar
+  cargar(): void {
+    this.libro = this.librosService.obtenerPorId(this.id)
+  }
+
+  onEditarTap(): void {
+    this.routerExtensions.navigate(['/libros/editar', this.id])
   }
 
   onBackTap(): void {

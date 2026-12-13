@@ -6,9 +6,9 @@
   ></NavigationButton>
 </ActionBar>
 
-<ScrollView class="page__content">
+<ScrollView class="page__content" (loaded)="cargar()">
   <!-- Portada a la izquierda ocupando dos filas; la descripción, debajo a lo ancho -->
-  <GridLayout columns="auto, *" rows="auto, auto, auto" class="p-16">
+  <GridLayout columns="auto, *" rows="auto, auto, auto, auto" class="p-16">
     <Image row="0" rowSpan="2" col="0" [src]="libro.portada" stretch="aspectFill"
       width="120" height="180" verticalAlignment="top"></Image>
     <StackLayout row="0" col="1" class="m-l-16">
@@ -19,5 +19,7 @@
       verticalAlignment="bottom"></Label>
     <Label row="2" colSpan="2" class="body m-t-16" [text]="libro.descripcion"
       textWrap="true"></Label>
+    <Button row="3" colSpan="2" class="-primary boton-principal m-t-16" text="Editar"
+      (tap)="onEditarTap()"></Button>
   </GridLayout>
 </ScrollView>

@@ -1,0 +1,28 @@
+<ActionBar class="action-bar" title="Editar">
+  <NavigationButton
+    text="Volver"
+    android.systemIcon="ic_menu_back"
+    (tap)="onBackTap()"
+  ></NavigationButton>
+</ActionBar>
+
+<ScrollView class="page__content">
+  <StackLayout class="p-16">
+    <Label class="h4" text="Título"></Label>
+    <TextField #campoTitulo="ngModel" [(ngModel)]="titulo" required minlen="3"></TextField>
+    <Label *ngIf="campoTitulo.hasError('required')" class="c-ruby"
+      text="El título es obligatorio."></Label>
+    <Label *ngIf="campoTitulo.hasError('minlen')" class="c-ruby"
+      text="Escribe al menos 3 caracteres."></Label>
+
+    <Label class="h4 m-t-16" text="Reseña"></Label>
+    <TextView #campoResena="ngModel" [(ngModel)]="descripcion" required minlen="10"></TextView>
+    <Label *ngIf="campoResena.hasError('required')" class="c-ruby"
+      text="La reseña es obligatoria."></Label>
+    <Label *ngIf="campoResena.hasError('minlen')" class="c-ruby"
+      text="Escribe al menos 10 caracteres."></Label>
+
+    <Button class="-primary boton-principal m-t-16" text="Guardar" (tap)="onGuardarTap()"
+      [isEnabled]="campoTitulo.valid && campoResena.valid"></Button>
+  </StackLayout>
+</ScrollView>

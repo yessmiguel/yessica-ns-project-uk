@@ -14,7 +14,6 @@ import { LibrosService } from './libros.service'
 })
 export class LibrosComponent {
   resultados: Libro[]
-  cargando = false
   private texto = ''
 
   constructor(
@@ -27,18 +26,20 @@ export class LibrosComponent {
 
   onBuscar(texto: string): void {
     this.texto = texto
-    this.resultados = this.librosService.buscar(texto)
+    this.actualizar()
+  }
+
+  /** También al volver de otra pantalla, para mostrar lo editado. */
+  actualizar(): void {
+    this.resultados = this.librosService.buscar(this.texto)
   }
 
   onRefrescar(args: EventData): void {
     const pullToRefresh = <any>args.object
-    this.cargando = true
-
     // Simula la espera de un servicio remoto
     setTimeout(() => {
       this.librosService.agregarAleatorio()
-      this.resultados = this.librosService.buscar(this.texto)
-      this.cargando = false
+      this.actualizar()
       pullToRefresh.refreshing = false
       this.changeDetector.markForCheck() // con OnPush, un setTimeout no repinta solo
     }, 1500)

@@ -3,11 +3,13 @@ import { Routes } from '@angular/router'
 import { NativeScriptRouterModule } from '@nativescript/angular'
 
 import { LibroDetalleComponent } from './libro-detalle.component'
+import { LibroEditarComponent } from './libro-editar.component'
 import { LibrosComponent } from './libros.component'
 
 const routes: Routes = [
   { path: '', component: LibrosComponent },
   { path: 'detalle/:id', component: LibroDetalleComponent },
+  { path: 'editar/:id', component: LibroEditarComponent },
 ]
 
 @NgModule({
