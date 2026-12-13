@@ -39,4 +39,8 @@ El historial de commits muestra el servicio registrado primero en el componente,
 
 ## Capturas
 
-Pendientes.
+Tomadas en un teléfono Android.
+
+| Menú | Lecturas | Acerca de |
+|---|---|---|
+| <img src="capturas/menu.png" width="240" alt="Side drawer con la opción Lecturas"> | <img src="capturas/lecturas.png" width="240" alt="Lista de lecturas con los estilos de Android"> | <img src="capturas/acerca-de.png" width="240" alt="Pantalla Acerca de con el texto asignado solo en Android"> |
