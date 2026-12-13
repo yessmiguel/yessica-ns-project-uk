@@ -37,11 +37,11 @@ Todo está en **menú lateral → Libros**.
 | #2 | Navegación a detalle con `RouterExtensions.navigate` | [`libros.component.ts`](src/app/libros/libros.component.ts) (`onLibroTap`), [`libro-detalle.component.ts`](src/app/libros/libro-detalle.component.ts) |
 | #3 | *Pull to refresh* que agrega elementos desde un servicio | [`libros.component.ts`](src/app/libros/libros.component.ts) (`onRefrescar`), [`libros.service.ts`](src/app/libros/libros.service.ts) (`agregarAleatorio`) |
 | #4 | Diálogo `action` que modifica un atributo del objeto | [`libros.component.ts`](src/app/libros/libros.component.ts) (`onEstadoTap`): cambia el estado |
-| #5 | *Toast* | Al cambiar el estado, en `onEstadoTap` |
+| #5 | *Toast* | [`libros.component.ts`](src/app/libros/libros.component.ts): `LibrosComponent.onEstadoTap`, al cambiar el estado |
 | #6 | *Two way binding* `[()]` | [`buscador.component.html`](src/app/libros/buscador.component.html), [`libro-editar.component.html`](src/app/libros/libro-editar.component.html) |
 | #7 | Validador personalizado con una directiva | [`minlen.directive.ts`](src/app/libros/minlen.directive.ts) |
-| #8 | Detección de gestos | *Long press* en el icono de la caja (`onOpcionesLongPress`) |
-| #9 | Animación | Color con retardo en ese icono (`destellar`) y giro de la portada en el [detalle](src/app/libros/libro-detalle.component.ts) |
+| #8 | Detección de gestos (*long press* en el icono de la caja) | [`libros.component.ts`](src/app/libros/libros.component.ts): `LibrosComponent.onOpcionesLongPress`, enlazado con `(longPress)` en [`libros.component.html`](src/app/libros/libros.component.html) |
+| #9 | Animación | Color con retardo en el icono de la caja: [`libros.component.ts`](src/app/libros/libros.component.ts), `LibrosComponent.destellar`. Giro de la portada: [`libro-detalle.component.ts`](src/app/libros/libro-detalle.component.ts), `LibroDetalleComponent.onPortadaTap` |
 | #10 | *Splash screen* personalizado para Android | [`splash_screen.xml`](App_Resources/Android/src/main/res/drawable-nodpi/splash_screen.xml) y, para Android 12 o superior, [`values-v31/styles.xml`](App_Resources/Android/src/main/res/values-v31/styles.xml) |
 
 ## Otras prácticas del módulo
