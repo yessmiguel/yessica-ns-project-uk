@@ -1,4 +1,4 @@
-# Trueque de libros
+# Aplicación de trueque de libros con NS y Angular (Yessica Miguel)
 
 App para intercambiar libros entre lectores, hecha con NativeScript y Angular. Proyecto del módulo 2 del curso; la entrega del módulo 1 sigue en la rama `main`.
 
