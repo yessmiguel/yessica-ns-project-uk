@@ -13,6 +13,11 @@ const routes: Routes = [
     loadChildren: () => import('~/app/libros/libros.module').then((m) => m.LibrosModule),
   },
   {
+    path: 'favoritos',
+    loadChildren: () =>
+      import('~/app/favoritos/favoritos.module').then((m) => m.FavoritosModule),
+  },
+  {
     path: 'settings',
     loadChildren: () => import('~/app/settings/settings.module').then((m) => m.SettingsModule),
   },

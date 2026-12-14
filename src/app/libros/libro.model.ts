@@ -8,3 +8,8 @@ export interface Libro {
   portada: string
   estado: EstadoLibro
 }
+
+/** Libro tal como se pinta en el listado. */
+export interface LibroEnLista extends Libro {
+  favorito: boolean
+}

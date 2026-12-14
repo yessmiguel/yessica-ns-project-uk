@@ -10,7 +10,8 @@ const app = express()
 app.use(cors())
 app.use(express.json())
 
-let siguienteId = libros.length + 1
+// Los ids nuevos no se repiten al reiniciar: los favoritos guardados dependen de ellos
+let siguienteId = Date.now()
 
 const alAzar = (lista) => lista[Math.floor(Math.random() * lista.length)]
 

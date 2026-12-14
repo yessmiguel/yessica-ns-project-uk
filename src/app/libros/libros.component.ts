@@ -1,4 +1,5 @@
 import { ChangeDetectorRef, Component } from '@angular/core'
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { RouterExtensions } from '@nativescript/angular'
 import {
   Application,
@@ -10,12 +11,15 @@ import {
   ItemEventData,
   View,
 } from '@nativescript/core'
+import { Store } from '@ngrx/store'
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
 import { Observable, Subscription } from 'rxjs'
 
 import { avisar, avisarSinConexion } from '../avisos'
+import { AppState, seleccionarFavoritos } from '../estado/estado'
+import { agregarFavorito, quitarFavorito } from '../estado/favoritos.actions'
 
-import { EstadoLibro, Libro } from './libro.model'
+import { EstadoLibro, Libro, LibroEnLista } from './libro.model'
 import { LibrosService } from './libros.service'
 
 @Component({
@@ -25,7 +29,9 @@ import { LibrosService } from './libros.service'
   styleUrls: ['./libros.component.css'],
 })
 export class LibrosComponent {
-  resultados: Libro[] = []
+  resultados: LibroEnLista[] = []
+  private libros: Libro[] = []
+  private favoritos = new Set<number>()
   cargando = false
   sinConexion = false
   private texto = ''
@@ -35,7 +41,17 @@ export class LibrosComponent {
     private librosService: LibrosService,
     private routerExtensions: RouterExtensions,
     private changeDetector: ChangeDetectorRef,
-  ) {}
+    private store: Store<AppState>,
+  ) {
+    store
+      .select(seleccionarFavoritos)
+      .pipe(takeUntilDestroyed())
+      .subscribe((favoritos) => {
+        this.favoritos = new Set(favoritos.map(({ id }) => id))
+        this.marcarFavoritos()
+        changeDetector.markForCheck()
+      })
+  }
 
   onBuscar(texto: string): void {
     this.texto = texto
@@ -48,17 +64,35 @@ export class LibrosComponent {
     this.cargando = true
     this.consulta = this.librosService.buscar(this.texto).subscribe({
       next: (libros) => {
-        this.resultados = libros
+        this.libros = libros
+        this.marcarFavoritos()
         this.sinConexion = false
         this.terminar(alTerminar)
       },
       error: (error) => {
-        this.resultados = []
+        this.libros = []
+        this.marcarFavoritos()
         this.sinConexion = true
         avisarSinConexion(error)
         this.terminar(alTerminar)
       },
     })
+  }
+
+  // Array nuevo, para que el ListView repinte las estrellas
+  private marcarFavoritos(): void {
+    this.resultados = this.libros.map((libro) => ({
+      ...libro,
+      favorito: this.favoritos.has(libro.id),
+    }))
+  }
+
+  onFavoritoTap(libro: LibroEnLista): void {
+    const { id, titulo, autor, portada } = libro
+    this.store.dispatch(
+      libro.favorito ? quitarFavorito({ id }) : agregarFavorito({ favorito: { id, titulo, autor, portada } }),
+    )
+    avisar(libro.favorito ? 'Quitado de favoritos' : 'Guardado en favoritos')
   }
 
   // La respuesta HTTP no es un evento de la vista: con OnPush hay que avisar
@@ -109,16 +143,24 @@ export class LibrosComponent {
       actions: ['borrar', 'archivar'],
     })
     if (opcion === 'borrar') {
-      this.quitar(libro, this.librosService.borrar(libro.id), 'Se eliminó el libro')
+      this.quitar(libro, this.librosService.borrar(libro.id), 'Se eliminó el libro', () =>
+        this.store.dispatch(quitarFavorito({ id: libro.id })),
+      )
     } else if (opcion === 'archivar') {
       this.quitar(libro, this.librosService.archivar(libro.id), 'Se archivó el libro')
     }
   }
 
-  private quitar(libro: Libro, peticion: Observable<Libro>, mensaje: string): void {
-    this.guardar(peticion, () =>
-      Dialogs.alert({ title: libro.titulo, message: mensaje, okButtonText: 'Aceptar' }),
-    )
+  private quitar(
+    libro: Libro,
+    peticion: Observable<Libro>,
+    mensaje: string,
+    despues?: () => void,
+  ): void {
+    this.guardar(peticion, () => {
+      despues?.()
+      Dialogs.alert({ title: libro.titulo, message: mensaje, okButtonText: 'Aceptar' })
+    })
   }
 
   /** Envía un cambio y, si el servidor lo acepta, recarga la lista. */

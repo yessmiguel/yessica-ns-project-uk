@@ -20,6 +20,8 @@
             <Label class="body" [text]="libro.autor" textWrap="true"></Label>
             <Label class="body libro__estado" [text]="libro.estado"></Label>
           </StackLayout>
+          <Label class="fas libro__icono libro__estrella" text="&#xf005;"
+            [class.-marcada]="libro.favorito" (tap)="onFavoritoTap(libro)"></Label>
           <!-- Etiqueta: cambiar el estado. Caja: mantener pulsado para borrar o archivar -->
           <Label class="fas libro__icono" text="&#xf02b;" (tap)="onEstadoTap(libro)"></Label>
           <Label class="fas libro__icono" text="&#xf187;" (tap)="onOpcionesTap()"

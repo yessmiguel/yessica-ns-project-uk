@@ -1,0 +1,30 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Favoritos" colSpan="2"></Label>
+
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<GridLayout class="page__content">
+  <ListView [items]="favoritos$ | async">
+    <ng-template let-libro="item">
+      <GridLayout columns="auto, *, auto" rows="auto, auto" class="favorito">
+        <Image rowSpan="2" class="favorito__portada" [src]="libro.portada"
+          stretch="aspectFill"></Image>
+        <StackLayout col="1" class="m-l-16">
+          <Label class="h3" [text]="libro.titulo" textWrap="true"></Label>
+          <Label class="body" [text]="libro.autor" textWrap="true"></Label>
+        </StackLayout>
+        <Label col="2" class="fas favorito__quitar" text="&#xf005;"
+          (tap)="onQuitarTap(libro)"></Label>
+        <Button row="1" col="1" colSpan="2" class="-primary boton-principal" text="Leer ahora"
+          horizontalAlignment="left" (tap)="onLeerTap(libro)"></Button>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+
+  <Label *ngIf="(favoritos$ | async)?.length === 0" class="body t-12 text-center m-t-16"
+    textWrap="true" text="Marca la estrella de un libro para verlo aquí."></Label>
+</GridLayout>

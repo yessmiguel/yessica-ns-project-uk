@@ -7,7 +7,15 @@
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf015;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
+<GridLayout class="page__content" rows="auto, *">
+  <Label class="h3 m-x-16 m-t-16" text="Leer ahora"></Label>
+
+  <ListView row="1" [items]="lectura$ | async">
+    <ng-template let-titulo="item">
+      <Label class="body p-16" [text]="titulo" textWrap="true"></Label>
+    </ng-template>
+  </ListView>
+
+  <Label row="1" *ngIf="(lectura$ | async)?.length === 0" class="body t-12 text-center m-t-16"
+    textWrap="true" text="Pulsa «Leer ahora» en un favorito y aparecerá aquí."></Label>
 </GridLayout>
