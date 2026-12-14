@@ -29,6 +29,8 @@
     </ListView>
   </PullToRefresh>
 
-  <Label row="1" *ngIf="!resultados.length" class="body t-12 text-center m-t-16"
-    text="No hay libros que coincidan."></Label>
+  <ActivityIndicator row="1" [busy]="cargando" verticalAlignment="center"></ActivityIndicator>
+
+  <Label row="1" *ngIf="!cargando && !resultados.length" class="body t-12 text-center m-t-16" textWrap="true"
+    [text]="sinConexion ? 'Sin conexión con el servidor.' : 'No hay libros que coincidan.'"></Label>
 </GridLayout>

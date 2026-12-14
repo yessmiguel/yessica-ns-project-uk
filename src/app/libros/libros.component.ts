@@ -10,8 +10,10 @@ import {
   ItemEventData,
   View,
 } from '@nativescript/core'
-import { Toasty } from '@triniwiz/nativescript-toasty'
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
+import { Observable, Subscription } from 'rxjs'
+
+import { avisar, avisarSinConexion } from '../avisos'
 
 import { EstadoLibro, Libro } from './libro.model'
 import { LibrosService } from './libros.service'
@@ -23,36 +25,59 @@ import { LibrosService } from './libros.service'
   styleUrls: ['./libros.component.css'],
 })
 export class LibrosComponent {
-  resultados: Libro[]
+  resultados: Libro[] = []
+  cargando = false
+  sinConexion = false
   private texto = ''
+  private consulta?: Subscription
 
   constructor(
     private librosService: LibrosService,
     private routerExtensions: RouterExtensions,
     private changeDetector: ChangeDetectorRef,
-  ) {
-    this.resultados = librosService.buscar(this.texto)
-  }
+  ) {}
 
   onBuscar(texto: string): void {
     this.texto = texto
     this.actualizar()
   }
 
-  /** También al volver de otra pantalla, para mostrar lo editado. */
-  actualizar(): void {
-    this.resultados = this.librosService.buscar(this.texto)
+  /** Al entrar, al buscar y al volver de otra pantalla. */
+  actualizar(alTerminar?: () => void): void {
+    this.consulta?.unsubscribe() // una respuesta atrasada no pisa a la nueva
+    this.cargando = true
+    this.consulta = this.librosService.buscar(this.texto).subscribe({
+      next: (libros) => {
+        this.resultados = libros
+        this.sinConexion = false
+        this.terminar(alTerminar)
+      },
+      error: (error) => {
+        this.resultados = []
+        this.sinConexion = true
+        avisarSinConexion(error)
+        this.terminar(alTerminar)
+      },
+    })
+  }
+
+  // La respuesta HTTP no es un evento de la vista: con OnPush hay que avisar
+  private terminar(alTerminar?: () => void): void {
+    this.cargando = false
+    alTerminar?.()
+    this.changeDetector.markForCheck()
   }
 
   onRefrescar(args: EventData): void {
     const pullToRefresh = <any>args.object
-    // Simula la espera de un servicio remoto
-    setTimeout(() => {
-      this.librosService.agregarAleatorio()
-      this.actualizar()
-      pullToRefresh.refreshing = false
-      this.changeDetector.markForCheck() // con OnPush, un setTimeout no repinta solo
-    }, 1500)
+    const parar = () => (pullToRefresh.refreshing = false)
+    this.librosService.publicarNovedad().subscribe({
+      next: () => this.actualizar(parar),
+      error: (error) => {
+        parar()
+        avisarSinConexion(error)
+      },
+    })
   }
 
   async onEstadoTap(libro: Libro): Promise<void> {
@@ -66,13 +91,13 @@ export class LibrosComponent {
       return
     }
 
-    this.librosService.actualizar(libro.id, { estado: opcion })
-    this.repintar()
-    new Toasty({ text: `Estado actualizado: ${opcion}` }).show()
+    this.guardar(this.librosService.actualizar(libro.id, { estado: opcion }), () =>
+      avisar(`Estado actualizado: ${opcion}`),
+    )
   }
 
   onOpcionesTap(): void {
-    new Toasty({ text: 'Mantén pulsado para borrar o archivar' }).show()
+    avisar('Mantén pulsado para borrar o archivar')
   }
 
   async onOpcionesLongPress(args: GestureEventData, libro: Libro): Promise<void> {
@@ -83,19 +108,28 @@ export class LibrosComponent {
       cancelButtonText: 'Cancelar',
       actions: ['borrar', 'archivar'],
     })
-    let mensaje: string
     if (opcion === 'borrar') {
-      this.librosService.borrar(libro.id)
-      mensaje = 'Se eliminó el libro'
+      this.quitar(libro, this.librosService.borrar(libro.id), 'Se eliminó el libro')
     } else if (opcion === 'archivar') {
-      this.librosService.archivar(libro.id)
-      mensaje = 'Se archivó el libro'
-    } else {
-      return
+      this.quitar(libro, this.librosService.archivar(libro.id), 'Se archivó el libro')
     }
+  }
 
-    this.repintar()
-    await Dialogs.alert({ title: libro.titulo, message: mensaje, okButtonText: 'Aceptar' })
+  private quitar(libro: Libro, peticion: Observable<Libro>, mensaje: string): void {
+    this.guardar(peticion, () =>
+      Dialogs.alert({ title: libro.titulo, message: mensaje, okButtonText: 'Aceptar' }),
+    )
+  }
+
+  /** Envía un cambio y, si el servidor lo acepta, recarga la lista. */
+  private guardar(peticion: Observable<Libro>, alGuardar: () => void): void {
+    peticion.subscribe({
+      next: () => {
+        this.actualizar()
+        alGuardar()
+      },
+      error: avisarSinConexion,
+    })
   }
 
   /** Cambia el color del icono, con retardo, y lo devuelve al original. */
@@ -107,12 +141,6 @@ export class LibrosComponent {
       curve: CoreTypes.AnimationCurve.easeInOut,
     })
     await icono.animate({ backgroundColor: new Color('transparent'), duration: 300 })
-  }
-
-  // Tras un diálogo no hay evento de la vista: con OnPush hay que avisar
-  private repintar(): void {
-    this.actualizar()
-    this.changeDetector.markForCheck()
   }
 
   onDrawerButtonTap(): void {

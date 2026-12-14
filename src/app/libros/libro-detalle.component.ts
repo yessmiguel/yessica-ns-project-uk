@@ -1,8 +1,9 @@
-import { Component, ElementRef, ViewChild } from '@angular/core'
+import { ChangeDetectorRef, Component, ElementRef, ViewChild } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import { RouterExtensions } from '@nativescript/angular'
 import { CoreTypes, Image } from '@nativescript/core'
 
+import { avisarSinConexion } from '../avisos'
 import { Libro } from './libro.model'
 import { LibrosService } from './libros.service'
 
@@ -21,14 +22,20 @@ export class LibroDetalleComponent {
     route: ActivatedRoute,
     private librosService: LibrosService,
     private routerExtensions: RouterExtensions,
+    private changeDetector: ChangeDetectorRef,
   ) {
     this.id = Number(route.snapshot.params.id)
-    this.cargar()
   }
 
-  // También al volver de editar
+  // Al entrar y al volver de editar
   cargar(): void {
-    this.libro = this.librosService.obtenerPorId(this.id)
+    this.librosService.obtenerPorId(this.id).subscribe({
+      next: (libro) => {
+        this.libro = libro
+        this.changeDetector.markForCheck()
+      },
+      error: avisarSinConexion,
+    })
   }
 
   async onPortadaTap(): Promise<void> {

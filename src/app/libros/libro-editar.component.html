@@ -23,6 +23,6 @@
       text="Escribe al menos 10 caracteres."></Label>
 
     <Button class="-primary boton-principal m-t-16" text="Guardar" (tap)="onGuardarTap()"
-      [isEnabled]="campoTitulo.valid && campoResena.valid"></Button>
+      [isEnabled]="cargado && campoTitulo.valid && campoResena.valid"></Button>
   </StackLayout>
 </ScrollView>
