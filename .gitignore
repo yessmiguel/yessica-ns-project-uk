@@ -26,3 +26,8 @@ typings/
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+
+# Secretos
+.env
+ngrok.yml
+google-services.json
