@@ -5,6 +5,7 @@ import { NativeScriptUISideDrawerModule } from 'nativescript-ui-sidedrawer/angul
 import { AppRoutingModule } from './app-routing.module'
 import { AppComponent } from './app.component'
 import { LibrosService } from './libros/libros.service'
+import { UsuarioService } from './usuario.service'
 
 @NgModule({
   bootstrap: [AppComponent],
@@ -16,7 +17,7 @@ import { LibrosService } from './libros/libros.service'
   ],
   declarations: [AppComponent],
   // Una sola instancia para toda la app
-  providers: [LibrosService],
+  providers: [LibrosService, UsuarioService],
   schemas: [NO_ERRORS_SCHEMA],
 })
 export class AppModule {}

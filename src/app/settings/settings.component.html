@@ -7,7 +7,8 @@
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf013;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
-</GridLayout>
+<StackLayout class="page__content p-16">
+  <Label class="body" text="Nombre de usuario"></Label>
+  <Label class="h2" [text]="usuario.nombreUsuario()" textWrap="true"></Label>
+  <Button class="-primary boton-principal fas m-t-16" text="&#xf044;" (tap)="onEditarTap()"></Button>
+</StackLayout>

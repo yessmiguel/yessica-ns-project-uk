@@ -5,12 +5,12 @@ import {
   registerElement,
 } from '@nativescript/angular'
 
+import { CompartidoModule } from '../compartido/compartido.module'
 import { BuscadorComponent } from './buscador.component'
 import { LibroDetalleComponent } from './libro-detalle.component'
 import { LibroEditarComponent } from './libro-editar.component'
 import { LibrosRoutingModule } from './libros-routing.module'
 import { LibrosComponent } from './libros.component'
-import { MinLenDirective } from './minlen.directive'
 
 // Habilita la etiqueta <PullToRefresh> del plugin en las plantillas
 registerElement(
@@ -19,13 +19,17 @@ registerElement(
 )
 
 @NgModule({
-  imports: [NativeScriptCommonModule, NativeScriptFormsModule, LibrosRoutingModule],
+  imports: [
+    NativeScriptCommonModule,
+    NativeScriptFormsModule,
+    CompartidoModule,
+    LibrosRoutingModule,
+  ],
   declarations: [
     LibrosComponent,
     LibroDetalleComponent,
     LibroEditarComponent,
     BuscadorComponent,
-    MinLenDirective,
   ],
   schemas: [NO_ERRORS_SCHEMA],
 })

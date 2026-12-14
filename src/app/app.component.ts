@@ -9,6 +9,8 @@ import {
 import { filter } from 'rxjs/operators'
 import { Application } from '@nativescript/core'
 
+import { UsuarioService } from './usuario.service'
+
 @Component({
   standalone: false,
   selector: 'ns-app',
@@ -18,7 +20,11 @@ export class AppComponent implements OnInit {
   private _activatedUrl: string
   private _sideDrawerTransition: DrawerTransitionBase
 
-  constructor(private router: Router, private routerExtensions: RouterExtensions) {
+  constructor(
+    private router: Router,
+    private routerExtensions: RouterExtensions,
+    readonly usuario: UsuarioService,
+  ) {
     // Use the component constructor to inject services.
   }
 

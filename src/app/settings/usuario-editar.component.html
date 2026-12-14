@@ -1,0 +1,20 @@
+<ActionBar class="action-bar" title="Nombre">
+  <NavigationButton
+    text="Volver"
+    android.systemIcon="ic_menu_back"
+    (tap)="onBackTap()"
+  ></NavigationButton>
+</ActionBar>
+
+<StackLayout class="page__content p-16">
+  <Label class="h4" text="Nombre de usuario"></Label>
+  <TextField #campoNombre="ngModel" [(ngModel)]="nombre" hint="Tu nombre" required minlen="3"
+    autocorrect="false"></TextField>
+  <Label *ngIf="campoNombre.hasError('required')" class="c-ruby"
+    text="El nombre es obligatorio."></Label>
+  <Label *ngIf="campoNombre.hasError('minlen')" class="c-ruby"
+    text="Escribe al menos 3 caracteres."></Label>
+
+  <Button class="-primary boton-principal m-t-16" text="Guardar" (tap)="onGuardarTap()"
+    [isEnabled]="campoNombre.valid"></Button>
+</StackLayout>
