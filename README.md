@@ -58,12 +58,21 @@ Requisitos del Módulo 3:
 | #2 | Listado con caja de texto y botón que filtra | [`buscador.component.html`](src/app/libros/buscador.component.html), [`libros.component.ts`](src/app/libros/libros.component.ts) (`onBuscar`) |
 | #3 | Variable para la URL de ngrok y conexión HTTP desde un *service* | [`config.ts`](src/app/config.ts), [`libros.service.ts`](src/app/libros/libros.service.ts) (`buscar`) |
 | #4 | *Service* de Angular que hace las solicitudes HTTP | [`libros.service.ts`](src/app/libros/libros.service.ts) |
-| #5 | *Settings* que lee el nombre de usuario persistente | [`usuario.service.ts`](src/app/usuario.service.ts) (`ApplicationSettings`), [`settings.component.html`](src/app/settings/settings.component.html) |
+| #5 | *Settings* que lee el nombre de usuario persistente | Almacenamiento: **`ApplicationSettings`** (AppSettings) de NativeScript. [`usuario.service.ts`](src/app/usuario.service.ts), [`settings.component.html`](src/app/settings/settings.component.html) |
 | #6 | Pantalla para editar el nombre | [`usuario-editar.component.ts`](src/app/settings/usuario-editar.component.ts) |
 | #7 | Icono para guardar favorito en el listado | [`libros.component.html`](src/app/libros/libros.component.html), `onFavoritoTap` en [`libros.component.ts`](src/app/libros/libros.component.ts) |
 | #8 | Sección «Favoritos» | [`favoritos.component.html`](src/app/favoritos/favoritos.component.html) |
 | #9 | «Leer ahora», que despacha una *action* al *store* | [`favoritos.component.ts`](src/app/favoritos/favoritos.component.ts) (`onLeerTap`), [`lectura.actions.ts`](src/app/estado/lectura.actions.ts), [`lectura.reducer.ts`](src/app/estado/lectura.reducer.ts) |
 | #10 | Listado en la pantalla principal, actualizado con `select` | [`home.component.ts`](src/app/home/home.component.ts), [`home.component.html`](src/app/home/home.component.html) |
+
+## Almacenamiento del nombre de usuario (`#5` y `#6`)
+
+Se usa **`ApplicationSettings`** de `@nativescript/core` (el «AppSettings» de la rúbrica), no `localStorage` ni `sessionStorage`. Es el almacén clave-valor nativo: `SharedPreferences` en Android y `NSUserDefaults` en iOS. La clave es `nombreUsuario` y el valor se conserva al cerrar la app.
+
+```ts
+ApplicationSettings.getString('nombreUsuario', 'Sin nombre') // leer
+ApplicationSettings.setString('nombreUsuario', nombre)       // guardar
+```
 
 ## Además
 
