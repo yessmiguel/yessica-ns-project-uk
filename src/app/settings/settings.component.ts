@@ -3,6 +3,7 @@ import { RouterExtensions } from '@nativescript/angular'
 import { Application } from '@nativescript/core'
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
 
+import { NotificacionesService } from '../notificaciones.service'
 import { UsuarioService } from '../usuario.service'
 
 @Component({
@@ -13,6 +14,7 @@ import { UsuarioService } from '../usuario.service'
 export class SettingsComponent {
   constructor(
     readonly usuario: UsuarioService,
+    readonly notificaciones: NotificacionesService,
     private routerExtensions: RouterExtensions,
   ) {}
 

@@ -9,6 +9,7 @@ import {
 import { filter } from 'rxjs/operators'
 import { Application } from '@nativescript/core'
 
+import { NotificacionesService } from './notificaciones.service'
 import { UsuarioService } from './usuario.service'
 
 @Component({
@@ -24,11 +25,13 @@ export class AppComponent implements OnInit {
     private router: Router,
     private routerExtensions: RouterExtensions,
     readonly usuario: UsuarioService,
+    private notificaciones: NotificacionesService,
   ) {
     // Use the component constructor to inject services.
   }
 
   ngOnInit(): void {
+    this.notificaciones.iniciar()
     this._activatedUrl = '/home'
     this._sideDrawerTransition = new SlideInOnTopTransition()
 

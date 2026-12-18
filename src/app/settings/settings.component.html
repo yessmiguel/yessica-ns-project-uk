@@ -11,4 +11,7 @@
   <Label class="body" text="Nombre de usuario"></Label>
   <Label class="h2" [text]="usuario.nombreUsuario()" textWrap="true"></Label>
   <Button class="-primary boton-principal fas m-t-16" text="&#xf044;" (tap)="onEditarTap()"></Button>
+
+  <Label class="body m-t-16" text="Token de Firebase"></Label>
+  <Label class="body" [text]="notificaciones.token()" textWrap="true"></Label>
 </StackLayout>
