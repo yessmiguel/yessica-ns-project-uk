@@ -22,6 +22,13 @@
 		android:theme="@style/AppTheme"
 		android:hardwareAccelerated="true">
 
+		<!-- La clave está en res/values/nativescript_google_maps_api.xml -->
+		<meta-data
+			android:name="com.google.android.geo.API_KEY"
+			android:value="@string/nativescript_google_maps_api_key"/>
+		<!-- Para apps que apuntan a API 28 o superior -->
+		<uses-library android:name="org.apache.http.legacy" android:required="false"/>
+
 		<activity
 			android:name="com.tns.NativeScriptActivity"
 			android:label="@string/title_activity_kimera"

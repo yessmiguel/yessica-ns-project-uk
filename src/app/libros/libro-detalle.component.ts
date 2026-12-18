@@ -62,6 +62,10 @@ export class LibroDetalleComponent {
     this.routerExtensions.navigate(['/libros/portada', this.id])
   }
 
+  onPuntoEntregaTap(): void {
+    this.routerExtensions.navigate(['/libros/punto-entrega'])
+  }
+
   onBackTap(): void {
     this.routerExtensions.back()
   }

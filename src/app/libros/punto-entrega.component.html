@@ -1,0 +1,11 @@
+<ActionBar class="action-bar" title="Punto de entrega">
+  <NavigationButton
+    text="Volver"
+    android.systemIcon="ic_menu_back"
+    (tap)="onBackTap()"
+  ></NavigationButton>
+</ActionBar>
+
+<GridLayout class="page__content">
+  <MapView [lat]="lat" [lng]="lng" zoom="15" (ready)="onMapReady($any($event))"></MapView>
+</GridLayout>

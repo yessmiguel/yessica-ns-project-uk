@@ -12,6 +12,7 @@ import { LibroEditarComponent } from './libro-editar.component'
 import { LibroPortadaComponent } from './libro-portada.component'
 import { LibrosRoutingModule } from './libros-routing.module'
 import { LibrosComponent } from './libros.component'
+import { PuntoEntregaComponent } from './punto-entrega.component'
 
 // Habilita la etiqueta <PullToRefresh> del plugin en las plantillas
 registerElement(
@@ -31,6 +32,7 @@ registerElement(
     LibroDetalleComponent,
     LibroEditarComponent,
     LibroPortadaComponent,
+    PuntoEntregaComponent,
     BuscadorComponent,
   ],
   schemas: [NO_ERRORS_SCHEMA],
