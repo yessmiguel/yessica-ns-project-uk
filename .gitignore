@@ -31,3 +31,11 @@ typings/
 .env
 ngrok.yml
 google-services.json
+
+# Salida de las pruebas (incluye el nombre del equipo)
+TESTS*.xml
+TESTS-NativeScript/
+
+# Firmas
+*.keystore
+*.jks
