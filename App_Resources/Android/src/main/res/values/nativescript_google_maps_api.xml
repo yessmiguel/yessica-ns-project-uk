@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Poner aquí la API key propia de Maps SDK for Android. No confirmarla en git. -->
+    <string name="nativescript_google_maps_api_key" translatable="false">TU_CLAVE_DE_GOOGLE_MAPS</string>
+</resources>
