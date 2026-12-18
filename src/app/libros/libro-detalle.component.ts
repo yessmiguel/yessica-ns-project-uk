@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, ElementRef, ViewChild } from '@angular/co
 import { ActivatedRoute } from '@angular/router'
 import { RouterExtensions } from '@nativescript/angular'
 import { CoreTypes, Image } from '@nativescript/core'
+import { shareText } from '@nativescript/social-share'
 
 import { avisarSinConexion } from '../avisos'
 import { Libro } from './libro.model'
@@ -50,6 +51,15 @@ export class LibroDetalleComponent {
 
   onEditarTap(): void {
     this.routerExtensions.navigate(['/libros/editar', this.id])
+  }
+
+  onCompartirTap(): void {
+    const { titulo, autor, estado } = this.libro
+    shareText(`${titulo}, de ${autor} (${estado})`, titulo)
+  }
+
+  onVerPortadaTap(): void {
+    this.routerExtensions.navigate(['/libros/portada', this.id])
   }
 
   onBackTap(): void {

@@ -1,0 +1,24 @@
+<ActionBar class="action-bar" title="Portada">
+  <NavigationButton
+    text="Volver"
+    android.systemIcon="ic_menu_back"
+    (tap)="onBackTap()"
+  ></NavigationButton>
+</ActionBar>
+
+<ScrollView class="page__content" (loaded)="cargar()">
+  <StackLayout *ngIf="libro" class="p-16">
+    <Label class="h2 text-center" [text]="libro.titulo" textWrap="true"></Label>
+    <Image class="m-t-16" [src]="libro.portada" stretch="aspectFit" height="220"></Image>
+    <Button class="-primary boton-principal m-t-16" text="Compartir portada"
+      (tap)="onCompartirPortadaTap()"></Button>
+
+    <Button class="-primary boton-principal m-t-16" text="Tomar foto"
+      (tap)="onTomarFotoTap()"></Button>
+    <StackLayout *ngIf="foto">
+      <Image class="m-t-16" [src]="foto" stretch="aspectFit" height="220"></Image>
+      <Button class="-primary boton-principal m-t-16" text="Compartir foto"
+        (tap)="onCompartirFotoTap()"></Button>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

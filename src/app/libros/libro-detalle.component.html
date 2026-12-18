@@ -19,7 +19,12 @@
       verticalAlignment="bottom"></Label>
     <Label row="2" colSpan="2" class="body m-t-16" [text]="libro.descripcion"
       textWrap="true"></Label>
-    <Button row="3" colSpan="2" class="-primary boton-principal m-t-16" text="Editar"
-      (tap)="onEditarTap()"></Button>
+    <StackLayout row="3" colSpan="2">
+      <Button class="-primary boton-principal m-t-16" text="Editar" (tap)="onEditarTap()"></Button>
+      <Button class="-primary boton-principal m-t-16" text="Compartir"
+        (tap)="onCompartirTap()"></Button>
+      <Button class="-primary boton-principal m-t-16" text="Portada"
+        (tap)="onVerPortadaTap()"></Button>
+    </StackLayout>
   </GridLayout>
 </ScrollView>

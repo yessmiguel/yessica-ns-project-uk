@@ -9,6 +9,7 @@ import { CompartidoModule } from '../compartido/compartido.module'
 import { BuscadorComponent } from './buscador.component'
 import { LibroDetalleComponent } from './libro-detalle.component'
 import { LibroEditarComponent } from './libro-editar.component'
+import { LibroPortadaComponent } from './libro-portada.component'
 import { LibrosRoutingModule } from './libros-routing.module'
 import { LibrosComponent } from './libros.component'
 
@@ -29,6 +30,7 @@ registerElement(
     LibrosComponent,
     LibroDetalleComponent,
     LibroEditarComponent,
+    LibroPortadaComponent,
     BuscadorComponent,
   ],
   schemas: [NO_ERRORS_SCHEMA],
